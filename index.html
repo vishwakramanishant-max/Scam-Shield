@@ -105,12 +105,7 @@ nav.tabs button[aria-selected="true"]{background:#1b4f93;border-color:#2d6cc0;co
   .panel>.kpis,.panel>.note,.panel>.wide{grid-column:1/-1}
   .kpi .v{font-size:24px}
   .ring-wrap{width:160px;height:160px}
-  #p-overview{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #p-overview>.card:nth-of-type(5){grid-column:1/-1}
-  #p-overview>.card:nth-of-type(3){grid-column:2;grid-row:2/4}
-  #p-overview>.card:nth-of-type(2){grid-column:1;grid-row:2}
-  #p-overview>.card:nth-of-type(4){grid-column:3;grid-row:2/4}
-  #p-overview #latest{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #p-overview #latest{grid-template-columns:1fr}
   #p-messages>.card,#p-factory>.card:first-child{grid-column:1/-1}
 }
 @media (min-width:1500px){.wrap{max-width:1400px}}
@@ -132,6 +127,20 @@ nav.tabs button[aria-selected="true"]{background:#1b4f93;border-color:#2d6cc0;co
 #p-qr .list{margin-top:8px;gap:6px}
 #p-qr .item{padding:7px 10px}
 #p-qr .check,#p-qr label.chk{margin:2px 0}
+/* laptop: no empty gaps */
+.qcol{display:contents}.q1{order:1}.q2{order:2}.q3{order:3}.q4{order:4}
+@media (min-width:900px){
+  #p-qr{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .qcol{display:grid;gap:12px;align-content:start;min-width:0}
+  #p-qr .card{order:0}
+  #p-overview{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;gap:12px}
+  #p-overview>.card:nth-of-type(2),#p-overview>.card:nth-of-type(4){align-self:start}
+  #p-overview>.card:nth-of-type(2){grid-column:1;grid-row:2}
+  #p-overview>.card:nth-of-type(3){grid-column:2;grid-row:2/5}
+  #p-overview>.card:nth-of-type(4){grid-column:1;grid-row:3}
+  #p-overview>.card:nth-of-type(5){grid-column:1;grid-row:4;align-self:start}
+  .ringrow .legend{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:no-preference){.panel{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
 </style>
 
@@ -198,7 +207,8 @@ nav.tabs button[aria-selected="true"]{background:#1b4f93;border-color:#2d6cc0;co
 
 <!-- QR & PAYMENTS -->
 <section class="panel" id="p-qr" hidden>
-  <div class="card">
+  <div class="qcol">
+  <div class="card q1">
     <h2 data-en="1. Your real QR" data-hi="1. आपका असली QR"></h2>
     <label class="fld" for="qUpi" data-en="UPI ID" data-hi="UPI ID"></label>
     <input type="text" id="qUpi" autocapitalize="none" autocomplete="off" spellcheck="false">
@@ -206,7 +216,17 @@ nav.tabs button[aria-selected="true"]{background:#1b4f93;border-color:#2d6cc0;co
     <input type="text" id="qName" autocomplete="off">
     <div class="row"><button class="btn" id="qSave" data-en="Save" data-hi="सेव करें"></button></div>
   </div>
-  <div class="card">
+  <div class="card q3">
+    <h2 data-en="3. Sales and statement" data-hi="3. बिक्री और स्टेटमेंट"></h2>
+    <p class="small muted" data-en="Compares your recorded sales with a statement CSV (txn_id,timestamp,amount,status). The result only says what that file contains." data-hi="आपकी दर्ज बिक्री की तुलना स्टेटमेंट CSV (txn_id,timestamp,amount,status) से करता है। नतीजा सिर्फ़ यह बताता है कि उस फ़ाइल में क्या है।"></p>
+    <div class="row"><button class="btn primary" id="loadDemo" data-en="Load demo sales + statement" data-hi="डेमो बिक्री + स्टेटमेंट लोड करें"></button><button class="btn" id="recon" data-en="Reconcile" data-hi="मिलान करें"></button></div>
+    <label class="fld" for="csvFile" data-en="Or choose your own statement CSV" data-hi="या अपनी स्टेटमेंट CSV चुनें"></label>
+    <input type="file" id="csvFile" accept=".csv,text/csv">
+    <div id="salesOut"></div>
+  </div>
+  </div>
+  <div class="qcol">
+  <div class="card q2">
     <h2 data-en="2. Scan a QR to compare" data-hi="2. तुलना के लिए QR स्कैन करें"></h2>
     <p class="small muted" data-en="Take a photo of the QR (opens your camera) or choose a screenshot. Reading happens on your phone." data-hi="QR की फ़ोटो लें (कैमरा खुलेगा) या स्क्रीनशॉट चुनें। पढ़ना आपके फ़ोन पर होता है।"></p>
     <input type="file" id="qFile" accept="image/*" capture="environment" aria-label="QR photo">
@@ -223,15 +243,7 @@ nav.tabs button[aria-selected="true"]{background:#1b4f93;border-color:#2d6cc0;co
     </div>
     <div id="qOut"></div>
   </div>
-  <div class="card">
-    <h2 data-en="3. Sales and statement" data-hi="3. बिक्री और स्टेटमेंट"></h2>
-    <p class="small muted" data-en="Compares your recorded sales with a statement CSV (txn_id,timestamp,amount,status). The result only says what that file contains." data-hi="आपकी दर्ज बिक्री की तुलना स्टेटमेंट CSV (txn_id,timestamp,amount,status) से करता है। नतीजा सिर्फ़ यह बताता है कि उस फ़ाइल में क्या है।"></p>
-    <div class="row"><button class="btn primary" id="loadDemo" data-en="Load demo sales + statement" data-hi="डेमो बिक्री + स्टेटमेंट लोड करें"></button><button class="btn" id="recon" data-en="Reconcile" data-hi="मिलान करें"></button></div>
-    <label class="fld" for="csvFile" data-en="Or choose your own statement CSV" data-hi="या अपनी स्टेटमेंट CSV चुनें"></label>
-    <input type="file" id="csvFile" accept=".csv,text/csv">
-    <div id="salesOut"></div>
-  </div>
-  <div class="card">
+  <div class="card q4">
     <h2 data-en="4. Customer shows a 'payment successful' screen" data-hi="4. ग्राहक 'भुगतान सफल' स्क्रीन दिखाता है"></h2>
     <label class="chk"><input type="checkbox" id="vApp"><span data-en="I see the credit inside MY payment app or bank SMS" data-hi="मैं अपने पेमेंट ऐप या बैंक SMS में क्रेडिट देख रहा/रही हूँ"></span></label>
     <label class="chk"><input type="checkbox" id="vAmt"><span data-en="Amount matches the sale" data-hi="राशि बिक्री से मेल खाती है"></span></label>
@@ -239,6 +251,8 @@ nav.tabs button[aria-selected="true"]{background:#1b4f93;border-color:#2d6cc0;co
     <label class="chk"><input type="checkbox" id="vShot"><span data-en="I only have the customer's screenshot" data-hi="मेरे पास सिर्फ़ ग्राहक का स्क्रीनशॉट है"></span></label>
     <div class="row"><button class="btn primary" id="vGo" data-en="Get status" data-hi="स्थिति देखें"></button></div>
     <div id="vOut"></div>
+  </div>
+
   </div>
 </section>
 
