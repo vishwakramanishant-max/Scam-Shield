@@ -144,8 +144,11 @@ A dark command-center layout that adapts from a phone to a laptop. All data show
 
 <table>
 <tr>
-<td width="62%"><b>Phone version on a laptop screen</b><br><img src="docs/img/phone_laptop.png" alt="Phone version using the full laptop width"></td>
+<td width="62%"><b>Phone version on a laptop: Overview</b><br><img src="docs/img/phone_laptop.png" alt="Phone version Overview on a laptop: status cards, readiness, alerts by area and latest alerts"></td>
 <td width="38%"><b>Phone version on a phone</b><br><img src="docs/img/phone.png" alt="Phone version on a 390px screen"></td>
+</tr>
+<tr>
+<td colspan="2"><b>Phone version on a laptop: QR and payments</b><br><img src="docs/img/phone_qr_laptop.png" alt="QR and payments tab on a laptop with no empty gaps" width="760"></td>
 </tr>
 </table>
 
