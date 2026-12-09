@@ -114,6 +114,24 @@ nav.tabs button[aria-selected="true"]{background:#1b4f93;border-color:#2d6cc0;co
   #p-messages>.card,#p-factory>.card:first-child{grid-column:1/-1}
 }
 @media (min-width:1500px){.wrap{max-width:1400px}}
+/* readiness stacked vertically */
+.ringrow{flex-direction:column;align-items:center;gap:12px}
+.ringrow .legend{width:100%;grid-template-columns:1fr 1fr;gap:6px 12px}
+@media (max-width:420px){.ringrow .legend{grid-template-columns:1fr}}
+/* QR & Pay: tighter spacing */
+#p-qr{gap:8px}
+#p-qr .card{padding:12px 14px}
+#p-qr .card h2{margin:0 0 4px}
+#p-qr p{margin:2px 0 4px}
+#p-qr label.fld{margin:6px 0 3px}
+#p-qr input[type=text],#p-qr textarea{padding:8px 10px}
+#p-qr input[type=file]{padding:4px 0}
+#p-qr .row{margin:6px 0 0}
+#p-qr .card h3{margin:10px 0 5px}
+#p-qr .result{margin-top:8px;padding:8px 10px}
+#p-qr .list{margin-top:8px;gap:6px}
+#p-qr .item{padding:7px 10px}
+#p-qr .check,#p-qr label.chk{margin:2px 0}
 @media (prefers-reduced-motion:no-preference){.panel{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
 </style>
 
